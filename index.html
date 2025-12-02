@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ananya 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #ffe4f1, #ffd1dc);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #d1085a;
+        overflow: hidden;
+        padding: 20px;
+    }
+
+    .container {
+        position: relative;
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: 24px;
+        padding: 32px 24px 28px;
+        max-width: 540px;
+        width: 100%;
+        box-shadow: 0 18px 45px rgba(255, 105, 180, 0.35);
+        backdrop-filter: blur(8px);
+        animation: popIn 1.1s ease-out;
+    }
+
+    .title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        color: #a33663;
+        margin-bottom: 22px;
+    }
+
+    .big-heart {
+        font-size: 4rem;
+        animation: heartbeat 1.4s infinite;
+        margin-bottom: 10px;
+    }
+
+    .small-text {
+        font-size: 0.9rem;
+        color: #a33663;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        margin-top: 8px;
+        padding: 12px 26px;
+        background: #ff4b7d;
+        color: white;
+        border: none;
+        font-size: 1rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        box-shadow: 0 10px 25px rgba(255, 75, 125, 0.5);
+    }
+
+    .btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        background: #e0175a;
+        box-shadow: 0 16px 30px rgba(255, 75, 125, 0.7);
+    }
+
+    .btn:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: 0 6px 14px rgba(255, 75, 125, 0.6);
+    }
+
+    .message,
+    .reasons-section,
+    .gallery-section,
+    .forever-section,
+    .yes-message {
+        margin-top: 20px;
+        color: #b1094c;
+        line-height: 1.5;
+        display: none;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .highlight-name {
+        font-weight: 700;
+        font-size: 1.3rem;
+    }
+
+    .section-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+
+    /* Reasons slider */
+    .reasons-slide {
+        display: none;
+        font-size: 0.95rem;
+        text-align: left;
+        margin-top: 8px;
+    }
+
+    .reasons-slide.active {
+        display: block;
+    }
+
+    .reasons-list {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 4px;
+    }
+
+    .reasons-list li {
+        margin-bottom: 6px;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .reasons-list span.bullet {
+        font-size: 1.1rem;
+        line-height: 1.2;
+    }
+
+    .slider-controls {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: #9b395f;
+    }
+
+    .slider-btn {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: none;
+        background: #ffd1e4;
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 500;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .slider-btn:hover {
+        background: #ffb3d4;
+        transform: translateY(-1px);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .gallery-grid img {
+        width: 100%;
+        border-radius: 14px;
+        object-fit: cover;
+        aspect-ratio: 4 / 5;
+        box-shadow: 0 6px 18px rgba(255, 105, 180, 0.35);
+    }
+
+    .gallery-caption {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: #9b395f;
+    }
+
+    /* Forever section */
+    .forever-section-text {
+        font-size: 0.98rem;
+    }
+
+    .choice-buttons {
+        margin-top: 14px;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        position: relative;
+        min-height: 48px;
+    }
+
+    #yesBtn, #noBtn {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: none;
+        font-size: 0.95rem;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    #yesBtn {
+        background: #ff4b7d;
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(255, 75, 125, 0.5);
+    }
+
+    #yesBtn:hover {
+        background: #e0175a;
+    }
+
+    #noBtn {
+        background: #fff0f5;
+        color: #b1094c;
+        box-shadow: 0 4px 10px rgba(255, 192, 203, 0.7);
+        position: relative;
+    }
+
+    .yes-message {
+        font-size: 0.95rem;
+        margin-top: 12px;
+    }
+
+    .footer {
+        margin-top: 22px;
+        font-size: 0.85rem;
+        color: #9b395f;
+    }
+
+    .footer span {
+        font-weight: 600;
+    }
+
+    /* Floating hearts background */
+    .heart-fall {
+        position: fixed;
+        top: -10vh;
+        font-size: 1.4rem;
+        color: #ff6699;
+        opacity: 0.9;
+        animation: fall linear infinite;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* Animations */
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        20% { transform: scale(1.2); }
+        40% { transform: scale(1); }
+        60% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes popIn {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(0) translateX(0) rotate(0deg);
+        }
+        100% {
+            transform: translateY(120vh) translateX(20px) rotate(25deg);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .title {
+            font-size: 1.85rem;
+        }
+        .big-heart {
+            font-size: 3.4rem;
+        }
+        .container {
+            padding: 26px 18px 22px;
+        }
+        .slider-controls {
+            flex-direction: column;
+            gap: 6px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Falling hearts (background) -->
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart-fall");
+        heart.textContent = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 5 + Math.random() * 4 + "s";
+        heart.style.fontSize = 16 + Math.random() * 18 + "px";
+        heart.style.opacity = 0.6 + Math.random() * 0.4;
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 9000);
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+<div class="container">
+    <div class="big-heart">💕</div>
+    <div class="title">For Ananya</div>
+    <div class="subtitle">A tiny website from someone who loves you way too much 🥺✨</div>
+
+    <p class="small-text">
+        Tap the button below only if you’re ready for an overdose of cuteness (and honesty). 💌
+    </p>
+
+    <button class="btn" onclick="revealLove()">Tap to Reveal 💗</button>
+
+    <!-- Main love message -->
+    <div id="message" class="message">
+        <p><span class="highlight-name">Ananya,</span></p>
+        <p>
+            I just wanted to do something a little special for you…  
+            So here it is, on this little screen:
+        </p>
+        <p style="margin-top: 10px;">
+            I love you. A lot.  
+            More than I can ever put into words, messages, or websites. 💖
+        </p>
+        <p style="margin-top: 10px;">
+            Thank you for being you.  
+            My favourite notification, my comfort person, my happy place. 🌸
+        </p>
+    </div>
+
+    <!-- Reasons slider -->
+    <div id="reasons" class="reasons-section">
+        <div class="section-title">Reasons I Love You 💌</div>
+
+        <div class="reasons-slide active">
+            <ul class="reasons-list">
+                <li><span class="bullet">🌸</span><span>The way you smile literally changes my whole mood.</span></li>
+                <li><span class="bullet">🫶</span><span>You understand me even when I don’t say anything.</span></li>
+            </ul>
+        </div>
+
+        <div class="reasons-slide">
+            <ul class="reasons-list">
+                <li><span class="bullet">😌</span><span>You make even the most normal days feel special.</span></li>
+                <li><span class="bullet">💬</span><span>Your texts, your calls, your “where are you?” – I love all of it.</span></li>
+            </ul>
+        </div>
+
+        <div class="reasons-slide">
+            <ul class="reasons-list">
+                <li><span class="bullet">🤍</span><span>You are kind, funny, dramatic, cute – all in one person.</span></li>
+                <li><span class="bullet">✨</span><span>With you, I don’t just feel loved, I feel chosen.</span></li>
+            </ul>
+        </div>
+
+        <div class="slider-controls">
+            <button class="slider-btn" onclick="prevSlide()">◀ Previous</button>
+            <span id="slideIndicator">1 / 3</span>
+            <button class="slider-btn" onclick="nextSlide()">Next ▶</button>
+        </div>
+    </div>
+
+    <!-- Photo gallery -->
+    <div id="gallery" class="gallery-section">
+        <div class="section-title">Some of My Favourite Moments with You 📸</div>
+        <div class="gallery-grid">
+            <!-- Save your photos with these exact names in the same folder as this HTML file -->
+            <img src="rooftop.jpg" alt="Us on the rooftop">
+            <img src="cafe.jpg" alt="Us at the café">
+            <img src="restaurant.jpg" alt="Cute peace sign selfie">
+            <img src="collage.jpg" alt="Our collage">
+        </div>
+        <div class="gallery-caption">
+            (These are just a few pictures… but honestly, every moment with you is my favourite.) 💗
+        </div>
+    </div>
+
+    <!-- Forever section with Yes / No -->
+    <div id="forever" class="forever-section">
+        <div class="section-title">One Small Question 👀</div>
+        <p class="forever-section-text">
+            Will you always be mine?<br>
+            (Answer carefully, there is only one correct option 😌)
+        </p>
+
+        <div class="choice-buttons">
+            <button id="yesBtn">Yes, obviously 💖</button>
+            <button id="noBtn">No 😈</button>
+        </div>
+
+        <div id="yesMessage" class="yes-message">
+            Yay! You’re officially stuck with me now.  
+            No returns. No exchange. Only unlimited love and hugs. 🫂💘
+        </div>
+    </div>
+
+    <div class="footer">
+        With love, <span>Hriday</span> 💌
+    </div>
+</div>
+
+<script>
+    // Reveal all sections
+    function revealLove() {
+        document.getElementById("message").style.display = "block";
+        document.getElementById("reasons").style.display = "block";
+        document.getElementById("gallery").style.display = "block";
+        document.getElementById("forever").style.display = "block";
+    }
+
+    // Slider logic
+    let currentSlide = 0;
+    const slides = document.getElementsByClassName("reasons-slide");
+    const totalSlides = slides.length;
+    const indicator = document.getElementById("slideIndicator");
+
+    function showSlide(index) {
+        if (index < 0) index = totalSlides - 1;
+        if (index >= totalSlides) index = 0;
+        currentSlide = index;
+
+        for (let i = 0; i < totalSlides; i++) {
+            slides[i].classList.remove("active");
+        }
+        slides[currentSlide].classList.add("active");
+        indicator.textContent = (currentSlide + 1) + " / " + totalSlides;
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    // Runaway "No" button
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const yesMessage = document.getElementById("yesMessage");
+
+    function moveNoButton() {
+        const container = document.querySelector(".choice-buttons");
+        const rect = container.getBoundingClientRect();
+
+        const maxX = rect.width - noBtn.offsetWidth - 10;
+        const maxY = rect.height - noBtn.offsetHeight - 10;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", function() {
+        yesMessage.style.display = "block";
+        yesBtn.textContent = "You chose right 😌💗";
+    });
+</script>
+
+</body>
+</html
